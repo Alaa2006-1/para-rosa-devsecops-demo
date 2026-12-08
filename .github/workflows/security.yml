@@ -1,0 +1,19 @@
+name: Securite Para Rosa
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    container: semgrep/semgrep:1.125.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Analyse de ProductCard.jsx
+        run: semgrep scan --metrics=off --disable-version-check --config semgrep.yml --error ProductCard.jsx

@@ -1,0 +1,6 @@
+rules:
+  - id: product-name-raw-html
+    languages: [javascript]
+    severity: ERROR
+    message: "Risque XSS potentiel. Afficher le nom comme texte avec <h3>{product.name}</h3>."
+    pattern: '<h3 dangerouslySetInnerHTML={{ __html: $VALUE }} />'
