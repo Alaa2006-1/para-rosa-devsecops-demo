@@ -1,3 +1,3 @@
 export default function ProductCard({ product }) {
-  return <h3>{product.name}</h3>
+  return <h3 dangerouslySetInnerHTML={{ __html: product.name }} />
 }
